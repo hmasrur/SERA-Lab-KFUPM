@@ -78,6 +78,77 @@
             box-shadow: 0 18px 45px rgba(15, 118, 110, 0.08);
         }
         a:hover { color: var(--sera-accent) !important; }
+        #research, #team { scroll-margin-top: 4rem; }
+        .research-wrap { padding-inline: clamp(1.25rem, 5vw, 6rem); }
+        .research-photo { aspect-ratio: 1.85; }
+        .member-grid {
+            --member-gap: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--member-gap);
+        }
+        .member {
+            flex: 0 0 calc((100% - var(--member-gap)) / 2);
+            min-width: 0;
+            background: var(--sera-surface);
+            border: 1px solid var(--sera-border);
+            border-radius: 1rem;
+            padding: 1.5rem 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 8px 24px rgb(15 118 110 / 5%);
+        }
+        .member img, #alumni img {
+            width: 9rem;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 1rem;
+        }
+        .member h3, #alumni h3 {
+            font-weight: 600;
+            color: var(--sera-heading);
+            line-height: 1.35;
+            text-wrap: balance;
+        }
+        .member h3 { margin-top: 1rem; }
+        .member p { font-size: .875rem; color: #475569; margin: .3rem 0 1rem; }
+        .profiles {
+            width: 100%;
+            border-top: 1px solid var(--sera-border);
+            margin-top: auto;
+            padding-top: .75rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .2rem .9rem;
+        }
+        .profiles a {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            min-height: 1.8rem;
+            color: var(--sera-accent);
+            font-size: .8125rem;
+            font-weight: 500;
+        }
+        .profiles a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .profiles iconify-icon { font-size: 1rem; }
+        #alumni img { width: 5rem; flex: none; }
+        #alumni .profiles {
+            justify-content: flex-start;
+            border: none;
+            margin-top: .25rem;
+            padding: 0;
+        }
+        @media (min-width: 1050px) {
+            .member { flex-basis: calc((100% - 3 * var(--member-gap)) / 4); }
+        }
+        @media (max-width: 639px) {
+            .member { flex-basis: 100%; }
+        }
     </style>
 
 </head>
@@ -109,7 +180,7 @@
     <!-- Hero Section -->
     <section class="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden flex flex-col items-center justify-center min-h-[90vh]">
         <!-- Background Asset with Overlay -->
-        <div class="absolute inset-0 z-0 opacity-70" style="background-image: url('https://images.unsplash.com/-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=80'); background-size: cover; background-position: center;"></div>
+        <div class="absolute inset-0 z-0 opacity-70" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=80'); background-size: cover; background-position: center;"></div>
         <div class="absolute inset-0 z-0 bg-gradient-to-b from-white/80 via-white/90 to-slate-50"></div>
 
         <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
@@ -175,7 +246,7 @@
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 items-start">
             <div class="relative p-[1px] rounded-3xl bg-gradient-to-b from-white/15 to-transparent">
                 <div class="rounded-[23px] overflow-hidden bg-zinc-900 border border-white/5">
-                    <img src="images/photo_HM.JPG" alt="Dr. Hasan Masrur" class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+                    <img src="images/photo_HM.JPG" alt="Dr. Hasan Masrur" class="w-full h-auto object-cover" />
                 </div>
             </div>
             <div>
@@ -191,6 +262,7 @@
                     <a href="https://www.linkedin.com/in/hasan-masrur-2aa1a973/" target="_blank" rel="noopener" class="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors">LinkedIn</a>
                     <a href="https://scholar.google.com/citations?user=VH2XcYoAAAAJ&hl=en" target="_blank" rel="noopener" class="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors">Google Scholar</a>
                     <a href="https://pure.kfupm.edu.sa/en/persons/hasan-masrur/" target="_blank" rel="noopener" class="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors">Pure Profile</a>
+                    <a href="https://github.com/hmasrur" target="_blank" rel="noopener" class="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-colors">GitHub</a>
                 </div>
                 <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-5">
                     <h3 class="text-zinc-100 text-sm font-medium mb-2">Open opportunities</h3>
@@ -201,26 +273,23 @@
     </section>
 
     <!-- Research Areas Section -->
-    <section id="research" class="py-24 md:py-32 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="mb-16 md:mb-24">
-                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-100 mb-4 mask-reveal">Research Domains</h2>
-                <p class="text-sm md:text-base text-zinc-400 max-w-xl mask-reveal">We apply advanced analytics, machine learning, and optimization to address resilience and reliability challenges in energy and networked infrastructure systems.</p>
+    <section id="research" class="py-16 md:py-24 relative">
+        <div class="research-wrap">
+            <div class="mb-10">
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-100 mb-4">Research Domains</h2>
+                <p class="w-full text-base leading-relaxed text-slate-700">We apply advanced analytics, machine learning, and optimization to address resilience and reliability challenges in energy and networked infrastructure systems.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Card 1: Border Gradient -->
                 <div class="relative p-[1px] rounded-2xl bg-gradient-to-b from-white/10 to-transparent group">
                     <div class="relative h-full w-full bg-zinc-950 rounded-[15px] overflow-hidden flex flex-col">
-                        <div class="h-48 w-full relative overflow-hidden bg-zinc-900 border-b border-white/5">
-                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" alt="Energy Grids" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700 ease-out" />
+                        <div class="research-photo w-full relative overflow-hidden bg-zinc-900 border-b border-white/5">
+                            <img src="images/transmission-grid.jpg" alt="Transmission towers and power lines receding into the mist" loading="lazy" class="w-full h-full object-cover" />
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
-                            <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-white/5 flex items-center justify-center mb-4 text-zinc-300">
-                                <iconify-icon icon="solar:bolt-circle-linear" style="font-size: 1.5rem; stroke-width: 1.5;"></iconify-icon>
-                            </div>
                             <h3 class="text-lg font-medium tracking-tight text-zinc-100 mb-2">Resilient Infrastructure Networks</h3>
-                            <p class="text-sm text-zinc-400 leading-relaxed mb-6 flex-grow">Enhancing the resilience of energy, water, transportation, and logistics networks against cyber, climate, and operational disruptions.</p>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">Enhancing the resilience of energy, water, transportation, and logistics networks against cyber, climate, and operational disruptions.</p>
                             <a href="#projects" class="text-sm font-medium text-zinc-300 hover:text-white flex items-center gap-1 transition-colors w-fit">
                                 Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
                             </a>
@@ -231,15 +300,12 @@
                 <!-- Card 2: Border Gradient -->
                 <div class="relative p-[1px] rounded-2xl bg-gradient-to-b from-white/10 to-transparent group">
                     <div class="relative h-full w-full bg-zinc-950 rounded-[15px] overflow-hidden flex flex-col">
-                        <div class="h-48 w-full relative overflow-hidden bg-zinc-900 border-b border-white/5">
-                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/724142aa-44a6-48d3-9cf3-761e00d05b78_1600w.jpg" alt="Robotics" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700 ease-out" />
+                        <div class="research-photo w-full relative overflow-hidden bg-zinc-900 border-b border-white/5">
+                            <img src="images/ev-charging.jpg" alt="Charging cable connected to an electric car" loading="lazy" class="w-full h-full object-cover" />
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
-                            <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-white/5 flex items-center justify-center mb-4 text-zinc-300">
-                                <iconify-icon icon="solar:settings-minimalistic-linear" style="font-size: 1.5rem; stroke-width: 1.5;"></iconify-icon>
-                            </div>
                             <h3 class="text-lg font-medium tracking-tight text-zinc-100 mb-2">Integrated Energy & Mobility Analytics</h3>
-                            <p class="text-sm text-zinc-400 leading-relaxed mb-6 flex-grow">Advancing predictive and adaptive analytics for integrated energy systems with high renewable and electric mobility penetration.</p>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">Advancing predictive and adaptive analytics for integrated energy systems with high renewable and electric mobility penetration.</p>
                             <a href="#projects" class="text-sm font-medium text-zinc-300 hover:text-white flex items-center gap-1 transition-colors w-fit">
                                 Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
                             </a>
@@ -250,15 +316,12 @@
                 <!-- Card 3: Border Gradient -->
                 <div class="relative p-[1px] rounded-2xl bg-gradient-to-b from-white/10 to-transparent group">
                     <div class="relative h-full w-full bg-zinc-950 rounded-[15px] overflow-hidden flex flex-col">
-                        <div class="h-48 w-full relative overflow-hidden bg-zinc-900 border-b border-white/5">
-                            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e534354d-c5f2-4399-a1d9-2f50338e8c47_1600w.jpg" alt="AI Analytics" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700 ease-out" />
+                        <div class="research-photo w-full relative overflow-hidden bg-zinc-900 border-b border-white/5">
+                            <img src="images/hurricane-emily.jpg" alt="Hurricane Emily over the Gulf of Mexico seen from the International Space Station" loading="lazy" class="w-full h-full object-cover" />
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
-                            <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-white/5 flex items-center justify-center mb-4 text-zinc-300">
-                                <iconify-icon icon="solar:graph-up-linear" style="font-size: 1.5rem; stroke-width: 1.5;"></iconify-icon>
-                            </div>
                             <h3 class="text-lg font-medium tracking-tight text-zinc-100 mb-2">Data-Driven Planning & Climate Risk</h3>
-                            <p class="text-sm text-zinc-400 leading-relaxed mb-6 flex-grow">Optimizing smart energy infrastructures through data-driven modeling, decision support, and climate-aware low-carbon infrastructure planning.</p>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">Optimizing smart energy infrastructures through data-driven modeling, decision support, and climate-aware low-carbon infrastructure planning.</p>
                             <a href="#projects" class="text-sm font-medium text-zinc-300 hover:text-white flex items-center gap-1 transition-colors w-fit">
                                 Learn more <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
                             </a>
@@ -439,66 +502,103 @@
     </section>
 
     <!-- Team Section -->
-    <section id="team" class="py-24 md:py-32 border-t border-white/5 bg-zinc-900/20">
+    <section id="team" class="py-16 md:py-24 border-t border-white/5 bg-zinc-900/20">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="mb-16">
-                <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-zinc-100 mb-4 mask-reveal">Team</h2>
-                <p class="text-sm text-zinc-400 max-w-2xl mask-reveal">SERA Lab brings together postdoctoral researchers and graduate students working on smart energy systems, resilience analytics, EV integration, optimization, warehouse robotics, and applied machine learning.</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-100 mb-10">Team</h2>
+            <div class="member-grid">
+                <article class="member">
+                    <img src="images/hasan-masrur-nature.webp" alt="Dr. Hasan Masrur" loading="lazy" />
+                    <h3>Dr. Hasan Masrur</h3>
+                    <p>Principal Investigator</p>
+                    <div class="profiles">
+                        <a href="https://github.com/hmasrur" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Dr. Hasan Masrur"><iconify-icon aria-hidden="true" icon="simple-icons:github"></iconify-icon>GitHub</a>
+                        <a href="https://scholar.google.com/citations?user=VH2XcYoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar for Dr. Hasan Masrur"><iconify-icon aria-hidden="true" icon="simple-icons:googlescholar"></iconify-icon>Google Scholar</a>
+                        <a href="mailto:hasan.masrur@kfupm.edu.sa" aria-label="Email for Dr. Hasan Masrur"><iconify-icon aria-hidden="true" icon="solar:letter-linear"></iconify-icon>Email</a>
+                        <a href="https://www.linkedin.com/in/hasan-masrur-2aa1a973/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn for Dr. Hasan Masrur"><iconify-icon aria-hidden="true" icon="mdi:linkedin"></iconify-icon>LinkedIn</a>
+                    </div>
+                </article>
+                <article class="member">
+                    <img src="images/mahmoud-elkholy-nature.webp" alt="Dr. Mahmoud Elkholy" loading="lazy" />
+                    <h3>Dr. Mahmoud Elkholy</h3>
+                    <p>Postdoctoral Researcher</p>
+                    <div class="profiles">
+                        <a href="https://scholar.google.com/citations?user=Y2ATJeoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar for Dr. Mahmoud Elkholy"><iconify-icon aria-hidden="true" icon="simple-icons:googlescholar"></iconify-icon>Google Scholar</a>
+                        <a href="mailto:mahmoud.elkholy@kfupm.edu.sa" aria-label="Email for Dr. Mahmoud Elkholy"><iconify-icon aria-hidden="true" icon="solar:letter-linear"></iconify-icon>Email</a>
+                    </div>
+                </article>
+                <article class="member">
+                    <img src="images/yasir-naeem-nature.webp" alt="Dr. Yasir Naeem" loading="lazy" />
+                    <h3>Dr. Yasir Naeem</h3>
+                    <p>Postdoctoral Research Fellow</p>
+                    <div class="profiles">
+                        <a href="https://scholar.google.com/citations?user=jHXSxJEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar for Dr. Yasir Naeem"><iconify-icon aria-hidden="true" icon="simple-icons:googlescholar"></iconify-icon>Google Scholar</a>
+                        <a href="mailto:hafiz.naeem@kfupm.edu.sa" aria-label="Email for Dr. Yasir Naeem"><iconify-icon aria-hidden="true" icon="solar:letter-linear"></iconify-icon>Email</a>
+                    </div>
+                </article>
+                <article class="member">
+                    <img src="images/firuz-ahamed-nahid-nature.webp" alt="Dr. Firuz Ahamed Nahid" loading="lazy" />
+                    <h3>Dr. Firuz Ahamed Nahid</h3>
+                    <p>Postdoctoral Researcher</p>
+                    <div class="profiles">
+                        <a href="https://github.com/FiruzAhamed" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Dr. Firuz Ahamed Nahid"><iconify-icon aria-hidden="true" icon="simple-icons:github"></iconify-icon>GitHub</a>
+                        <a href="https://scholar.google.com/citations?user=uqPruO4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar for Dr. Firuz Ahamed Nahid"><iconify-icon aria-hidden="true" icon="simple-icons:googlescholar"></iconify-icon>Google Scholar</a>
+                        <a href="mailto:firuz.nahid@kfupm.edu.sa" aria-label="Email for Dr. Firuz Ahamed Nahid"><iconify-icon aria-hidden="true" icon="solar:letter-linear"></iconify-icon>Email</a>
+                        <a href="https://firuzahamed.github.io" target="_blank" rel="noopener noreferrer" aria-label="Website for Dr. Firuz Ahamed Nahid"><iconify-icon aria-hidden="true" icon="solar:global-linear"></iconify-icon>Website</a>
+                    </div>
+                </article>
+                <article class="member">
+                    <img src="images/mohammad-mynul-islam-mahin-nature.webp" alt="Mohammad Mynul Islam Mahin" loading="lazy" />
+                    <h3>Mohammad Mynul Islam Mahin</h3>
+                    <p>PhD Student</p>
+                    <div class="profiles">
+                        <a href="https://github.com/MynulVG" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Mohammad Mynul Islam Mahin"><iconify-icon aria-hidden="true" icon="simple-icons:github"></iconify-icon>GitHub</a>
+                        <a href="https://scholar.google.com/citations?user=T2RNy18AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar for Mohammad Mynul Islam Mahin"><iconify-icon aria-hidden="true" icon="simple-icons:googlescholar"></iconify-icon>Google Scholar</a>
+                        <a href="mailto:g202528630@kfupm.edu.sa" aria-label="Email for Mohammad Mynul Islam Mahin"><iconify-icon aria-hidden="true" icon="solar:letter-linear"></iconify-icon>Email</a>
+                    </div>
+                </article>
+                <article class="member">
+                    <img src="images/md-shoaib-mahmud.webp" alt="Md Shoaib Mahmud" loading="lazy" />
+                    <h3>Md Shoaib Mahmud</h3>
+                    <p>PhD Student</p>
+                    <div class="profiles">
+                        <a href="https://github.com/Md-Shoaib-Mahmud" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Md Shoaib Mahmud"><iconify-icon aria-hidden="true" icon="simple-icons:github"></iconify-icon>GitHub</a>
+                        <a href="https://scholar.google.com/citations?user=QJAoTLYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar for Md Shoaib Mahmud"><iconify-icon aria-hidden="true" icon="simple-icons:googlescholar"></iconify-icon>Google Scholar</a>
+                        <a href="https://www.linkedin.com/in/shoaib09/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn for Md Shoaib Mahmud"><iconify-icon aria-hidden="true" icon="mdi:linkedin"></iconify-icon>LinkedIn</a>
+                    </div>
+                </article>
+                <article class="member">
+                    <img src="images/salman-ibrahim-saad.webp" alt="Salman Ibrahim Saad" loading="lazy" />
+                    <h3>Salman Ibrahim Saad</h3>
+                    <p>PhD Student</p>
+                    <div class="profiles">
+                        <a href="https://github.com/Salman-Ibrahim-Saad" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Salman Ibrahim Saad"><iconify-icon aria-hidden="true" icon="simple-icons:github"></iconify-icon>GitHub</a>
+                        <a href="https://scholar.google.com/citations?user=Z2alb0AAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar for Salman Ibrahim Saad"><iconify-icon aria-hidden="true" icon="simple-icons:googlescholar"></iconify-icon>Google Scholar</a>
+                        <a href="https://www.linkedin.com/in/salman-ibrahim-saad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn for Salman Ibrahim Saad"><iconify-icon aria-hidden="true" icon="mdi:linkedin"></iconify-icon>LinkedIn</a>
+                    </div>
+                </article>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="rounded-2xl border border-white/5 bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors">
-                    <div class="flex flex-col sm:flex-row gap-5 items-start">
-                        <img src="images/hasan-masrur.jpg" alt="Dr. Hasan Masrur" class="w-40 h-40 rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+            <div id="alumni" class="mt-14 pt-10 border-t border-white/10">
+                <h2 class="text-2xl font-semibold tracking-tight text-zinc-100 mb-6">Alumni</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <article class="flex gap-4 items-center">
+                        <img src="images/saheed-afolabi.jpg" alt="Saheed Afolabi" loading="lazy" />
                         <div>
-                            <h4 class="text-base font-medium tracking-tight text-zinc-100">Dr. Hasan Masrur</h4>
-                            <p class="text-sm text-zinc-500 mb-2">Principal Investigator</p>
-                            <p class="text-xs text-zinc-400 leading-relaxed mb-3">Assistant Professor, Department of Industrial and Systems Engineering; Research Scholar, Center for Smart Mobility and Logistics.</p>
-                            <div class="flex flex-wrap gap-3 text-xs"><a href="mailto:hasan.masrur@kfupm.edu.sa" class="text-zinc-300 hover:text-white">Email</a><a href="https://scholar.google.com/citations?user=VH2XcYoAAAAJ&hl=en" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">Google Scholar</a><a href="https://www.linkedin.com/in/hasan-masrur-2aa1a973/" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">LinkedIn</a></div>
+                            <h3>Saheed Afolabi</h3>
+                            <div class="profiles">
+                                <a href="https://scholar.google.com/citations?user=F2-0ZOMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar for Saheed Afolabi"><iconify-icon aria-hidden="true" icon="simple-icons:googlescholar"></iconify-icon>Google Scholar</a>
+                                <a href="https://www.linkedin.com/in/saheed-a-afolabi-90aa53113/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn for Saheed Afolabi"><iconify-icon aria-hidden="true" icon="mdi:linkedin"></iconify-icon>LinkedIn</a>
+                            </div>
                         </div>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl border border-white/5 bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors">
-                    <div class="flex flex-col sm:flex-row gap-5 items-start">
-                        <img src="images/mahmoud-elkholy.webp" alt="Dr. Mahmoud Elkholy" class="w-40 h-40 rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500" />
-                        <div><h4 class="text-base font-medium tracking-tight text-zinc-100">Dr. Mahmoud Elkholy</h4><p class="text-sm text-zinc-500 mb-2">Postdoctoral Researcher</p><p class="text-xs text-zinc-400 leading-relaxed mb-3">Works on energy management systems, smart grids, EV technologies, V2G integration, EV charging infrastructure, and AI for EV-grid interaction.</p><div class="flex gap-3 text-xs"><a href="mailto:mahmoud.elkholy@kfupm.edu.sa" class="text-zinc-300 hover:text-white">Email</a><a href="https://scholar.google.com/" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">Google Scholar</a></div></div>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl border border-white/5 bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors">
-                    <div class="flex flex-col sm:flex-row gap-5 items-start">
-                        <img src="images/yasir-naeem.jpg" alt="Dr. Yasir Naeem" class="w-40 h-40 rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500" />
-                        <div><h4 class="text-base font-medium tracking-tight text-zinc-100">Dr. Yasir Naeem</h4><p class="text-sm text-zinc-500 mb-2">Postdoctoral Research Fellow</p><p class="text-xs text-zinc-400 leading-relaxed mb-3">Works on energy-efficient EV optimization using integrated route and speed planning, MPC, Pontryagin's Minimum Principle, MILP, and learning-predictive control.</p><div class="flex gap-3 text-xs"><a href="mailto:hafiz.naeem@kfupm.edu.sa" class="text-zinc-300 hover:text-white">Email</a><a href="https://scholar.google.com/" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">Google Scholar</a></div></div>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl border border-white/5 bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors">
-                    <div class="flex flex-col sm:flex-row gap-5 items-start">
-                        <img src="images/firuz-ahamed-nahid.jpg" alt="Dr. Firuz Ahamed Nahid" class="w-40 h-40 rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500" />
-                        <div><h4 class="text-base font-medium tracking-tight text-zinc-100">Dr. Firuz Ahamed Nahid</h4><p class="text-sm text-zinc-500 mb-2">Postdoctoral Researcher</p><p class="text-xs text-zinc-400 leading-relaxed mb-3">Works on sustainable energy transition and power sector decarbonization, including energy system modeling, renewable energy integration, EV charging demand optimization, and AI applications in power systems.</p><div class="flex gap-3 text-xs"><a href="mailto:firuz.nahid@kfupm.edu.sa" class="text-zinc-300 hover:text-white">Email</a><a href="https://scholar.google.com/citations?user=uqPruO4AAAAJ&hl=en" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">Google Scholar</a><a href="https://firuzahamed.github.io" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">Web</a></div></div>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl border border-white/5 bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors">
-                    <div class="flex flex-col sm:flex-row gap-5 items-start">
-                        <img src="images/saheed-afolabi.jpg" alt="Saheed Afolabi" class="w-40 h-40 rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500" />
-                        <div><h4 class="text-base font-medium tracking-tight text-zinc-100">Saheed Afolabi</h4><p class="text-sm text-zinc-500 mb-2">PhD Student</p><p class="text-xs text-zinc-400 leading-relaxed mb-3">Graduate Assistant in ISE at KFUPM. Interests include optimization, energy management systems, mathematical and applied statistics, and machine learning.</p><div class="flex gap-3 text-xs"><a href="mailto:g202115770@kfupm.edu.sa" class="text-zinc-300 hover:text-white">Email</a><a href="https://scholar.google.com/" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">Google Scholar</a></div></div>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl border border-white/5 bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors">
-                    <div class="flex flex-col sm:flex-row gap-5 items-start">
-                        <img src="images/mohammad-mynul-islam-mahin.png" alt="Mohammad Mynul Islam Mahin" class="w-40 h-40 rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500" />
-                        <div><h4 class="text-base font-medium tracking-tight text-zinc-100">Mohammad Mynul Islam Mahin</h4><p class="text-sm text-zinc-500 mb-2">PhD Student</p><p class="text-xs text-zinc-400 leading-relaxed mb-3">Research interests include applied machine learning, socio-technical systems, predictive and prescriptive analytics, and decision science.</p><div class="flex gap-3 text-xs"><a href="mailto:g202528630@kfupm.edu.sa" class="text-zinc-300 hover:text-white">Email</a><a href="https://scholar.google.com/" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">Google Scholar</a></div></div>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl border border-white/5 bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors">
-                    <div class="flex flex-col sm:flex-row gap-5 items-start">
-                        <img src="images/ahmed-elasim-elhaj.jpg" alt="Ahmed Elasim Elhaj" class="w-40 h-40 rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500" />
-                        <div><h4 class="text-base font-medium tracking-tight text-zinc-100">Ahmed Elasim Elhaj</h4><p class="text-sm text-zinc-500 mb-2">Masters Student</p><p class="text-xs text-zinc-400 leading-relaxed mb-3">Mechanical engineer with experience in operations management, quality improvement, process optimization, product design, QHSE standards, and Oil and Gas projects.</p><div class="flex gap-3 text-xs"><a href="mailto:g202404860@kfupm.edu.sa" class="text-zinc-300 hover:text-white">Email</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white">LinkedIn</a></div></div>
-                    </div>
+                    </article>
+                    <article class="flex gap-4 items-center">
+                        <img src="images/ahmed-elasim-elhaj.jpg" alt="Ahmed Elasim Elhaj" loading="lazy" />
+                        <div>
+                            <h3>Ahmed Elasim Elhaj</h3>
+                            <div class="profiles">
+                                <a href="https://www.linkedin.com/in/ahmedelasim-elhaj/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn for Ahmed Elasim Elhaj"><iconify-icon aria-hidden="true" icon="mdi:linkedin"></iconify-icon>LinkedIn</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
@@ -533,24 +633,27 @@
                 <a href="https://kfupm.edu.sa/" target="_blank" rel="noopener" class="hover:text-zinc-100 transition-colors">KFUPM</a>
             </div>
         </div>
+        <p class="max-w-7xl mx-auto px-6 mt-6 text-xs text-slate-500">Research photography by Red Shuheart and CHUTTERSNAP on Unsplash, and NASA / ISS.</p>
     </footer>
 
     <!-- GSAP Masked Reveal Script -->
     <script>
         document.addEventListener("DOMContentLoaded", (event) => {
+            if (!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             gsap.registerPlugin(ScrollTrigger);
 
             const revealElements = document.querySelectorAll('.mask-reveal');
 
             revealElements.forEach((el) => {
                 // Split text content into words
-                const words = el.innerText.split(' ');
+                const words = el.textContent.trim().split(/\s+/);
                 el.innerHTML = ''; // Clear original content
 
-                words.forEach((word) => {
+                words.forEach((word, index) => {
+                    if (index) el.append(' ');
                     // Create an outer wrapper for masking
                     const wrapper = document.createElement('span');
-                    wrapper.style.cssText = 'overflow: hidden; display: inline-block; vertical-align: top; margin-right: 0.25em;';
+                    wrapper.style.cssText = 'overflow: hidden; display: inline-block; vertical-align: top;';
                     
                     // Create inner element for animation
                     const inner = document.createElement('span');
